@@ -1,0 +1,25 @@
+# Paramètres du pipeline de qualité (aucune valeur codée en dur dans les scripts).
+# URL et identifiants DHIS2, et connexion à l'entrepôt : variables d'environnement (.env).
+
+source:
+  root_code: DK                    # code DHIS2 de la région dont on extrait la hiérarchie
+  datasets: [DK_DS_CONS, DK_DS_VAC, DK_DS_SMI]
+  start_period: "2024-01"          # fenêtre d'extraction et de calcul (AAAA-MM)
+  end_period: "2025-12"
+  incremental_overlap_minutes: 10  # marge de recouvrement entre deux extractions incrémentales
+
+hierarchy:
+  district_level: 2
+  facility_level: 3
+
+quality:
+  outlier_threshold: 3.5           # seuil du score Z modifié
+  min_history: 12                  # nombre minimal de valeurs dans une série pour l'évaluer
+  sudden_change_ratio: 1.8         # variation brusque : médiane des 3 mois après / 3 mois avant > 1,8 (ou < 1/1,8)
+  sudden_change_min_base: 10       # plancher des médianes (évite les alertes sur de petits effectifs)
+
+# Comparaison avec les contrôles natifs de DHIS2 (étape 9)
+native:
+  # règle de validation DHIS2 (code) -> élément de gauche (même clé que nos violations)
+  validation_rules: {DK_VR_PENTA: DK_PENTA3, DK_VR_CPN: DK_CPN4}
+  max_results: 500                 # plafond DHIS2 (keyDataQualityMaxLimit) : requêtes par district

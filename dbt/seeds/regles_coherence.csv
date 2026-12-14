@@ -1,0 +1,3 @@
+rule_id,element_a,element_b,description
+R_PENTA,DK_PENTA3,DK_PENTA1,Penta 3 <= Penta 1
+R_CPN,DK_CPN4,DK_CPN1,CPN 4 <= CPN 1

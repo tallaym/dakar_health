@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_facilities
+    columns:
+      - name: org_unit_code
+        tests: [not_null, unique]
+      - name: district_code
+        tests: [not_null]
+  - name: stg_datasets
+    columns:
+      - name: dataset_code
+        tests: [not_null, unique]
+      - name: timely_days
+        tests: [not_null]
+  - name: stg_data_values
+    columns:
+      - name: org_unit_code
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_facilities'), field: org_unit_code}}
+      - name: dataset_code
+        tests: [not_null]
+      - name: value
+        tests: [not_null]
+  - name: stg_registrations
+    columns:
+      - name: completed_date
+        tests: [not_null]
+  - name: int_reports
+    columns:
+      - name: due_date
+        tests: [not_null]
+  - name: qualite_district_mois
+    description: "Indicateurs de qualité par district sanitaire, jeu de données et mois"
+    columns:
+      - name: district_code
+        tests: [not_null]
+      - name: dataset_code
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_datasets'), field: dataset_code}}
+      - name: period
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_periods'), field: period}}
+      - name: completude_rapports
+        tests: [not_null]
+      - name: ponctualite
+        tests: [not_null]
+
+seeds:
+  - name: regles_coherence
+    columns:
+      - name: rule_id
+        tests: [not_null, unique]

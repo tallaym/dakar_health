@@ -1,0 +1,36 @@
+name: qualite_dakar
+version: "1.0"
+profile: qualite_dakar
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+# Valeurs par défaut ; run_job.sh les remplace par celles de config/pipeline.yml
+vars:
+  start_period: "2024-01-01"
+  end_period: "2025-12-01"
+  district_level: 2
+  facility_level: 3
+  outlier_threshold: 3.5
+  min_history: 12
+  sudden_change_ratio: 1.8
+  sudden_change_min_base: 10
+
+models:
+  qualite_dakar:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table   # tables : évite de recalculer les jointures en cascade
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: indicateurs
+seeds:
+  qualite_dakar:
+    +schema: referentiel
+
+flags:
+  send_anonymous_usage_stats: false

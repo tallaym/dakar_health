@@ -1,0 +1,48 @@
+# Entrepôt du pipeline. DHIS2 tourne à part (~/Bureau/dhis2-core), qui occupe déjà 5432 et 5434.
+services:
+  entrepot:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${PGUSER:-entrepot}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-entrepot}
+      POSTGRES_DB: ${PGDATABASE:-entrepot}
+    ports:
+      - "127.0.0.1:${PGPORT:-5433}:5432"
+    volumes:
+      - entrepot-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  # Orchestration (facultatif) : docker compose --profile airflow up -d --build
+  # Interface : http://localhost:8081 (8080 est pris par DHIS2), sans mot de passe en local.
+  airflow:
+    profiles: ["airflow"]
+    build: {context: ., dockerfile: airflow/Dockerfile}
+    command: airflow standalone
+    user: "${AIRFLOW_UID:-1000}:0"          # écrit dans le dossier du projet avec votre utilisateur
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/projet/airflow/dags
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Africa/Dakar
+      DHIS2_URL: http://host.docker.internal:8080   # DHIS2 tourne sur la machine hôte
+      DHIS2_USER: ${DHIS2_USER:-admin}
+      DHIS2_PASSWORD: ${DHIS2_PASSWORD:-district}
+      PGHOST: entrepot
+      PGPORT: "5432"
+      PGUSER: ${PGUSER:-entrepot}
+      PGPASSWORD: ${PGPASSWORD:-entrepot}
+      PGDATABASE: ${PGDATABASE:-entrepot}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8081:8080"]
+    volumes:
+      - .:/opt/projet
+      - airflow-home:/opt/airflow
+    depends_on:
+      entrepot: {condition: service_healthy}
+
+volumes:
+  entrepot-data:
+  airflow-home:

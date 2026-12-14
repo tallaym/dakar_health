@@ -1,0 +1,266 @@
+{
+  "scenario": "scenario_20",
+  "run_id": "20261214T020515Z-41a253",
+  "taux_anomalies": 0.2,
+  "anomalies_injectees": {
+    "rupture_niveau": 115,
+    "rapport_tardif": 920,
+    "rapport_manquant": 921,
+    "retention_prolongee": 1056,
+    "valeur_aberrante": 452,
+    "valeur_manquante": 1264,
+    "violation_logique": 241
+  },
+  "indicateurs_deterministes": {
+    "cellules_district_jeu_mois": 864,
+    "cellules_en_ecart": 0,
+    "ecart_max_en_nombre": {
+      "rapports_manquants": 0,
+      "rapports_tardifs": 0,
+      "valeurs_manquantes": 0
+    },
+    "totaux_calcules": {
+      "rapports_manquants": 1977,
+      "rapports_tardifs": 920,
+      "valeurs_manquantes": 1264
+    },
+    "totaux_verite": {
+      "rapports_manquants": 1977,
+      "rapports_tardifs": 920,
+      "valeurs_manquantes": 1264
+    }
+  },
+  "valeurs_aberrantes_z_modifie": {
+    "seuil": 3.5,
+    "valeurs_evaluees": 18524,
+    "vrais_positifs": 444,
+    "faux_positifs": 400,
+    "faux_negatifs": 8,
+    "precision": 0.5261,
+    "rappel": 0.9823,
+    "f1": 0.6852
+  },
+  "balayage_seuil_z_modifie": [
+    {
+      "seuil": 2.5,
+      "vrais_positifs": 449,
+      "faux_positifs": 869,
+      "faux_negatifs": 3,
+      "precision": 0.3407,
+      "rappel": 0.9934,
+      "f1": 0.5073
+    },
+    {
+      "seuil": 3.0,
+      "vrais_positifs": 446,
+      "faux_positifs": 592,
+      "faux_negatifs": 6,
+      "precision": 0.4297,
+      "rappel": 0.9867,
+      "f1": 0.5987
+    },
+    {
+      "seuil": 3.5,
+      "vrais_positifs": 444,
+      "faux_positifs": 400,
+      "faux_negatifs": 8,
+      "precision": 0.5261,
+      "rappel": 0.9823,
+      "f1": 0.6852
+    },
+    {
+      "seuil": 4.0,
+      "vrais_positifs": 443,
+      "faux_positifs": 312,
+      "faux_negatifs": 9,
+      "precision": 0.5868,
+      "rappel": 0.9801,
+      "f1": 0.7341
+    },
+    {
+      "seuil": 4.5,
+      "vrais_positifs": 441,
+      "faux_positifs": 240,
+      "faux_negatifs": 11,
+      "precision": 0.6476,
+      "rappel": 0.9757,
+      "f1": 0.7785
+    },
+    {
+      "seuil": 5.0,
+      "vrais_positifs": 440,
+      "faux_positifs": 199,
+      "faux_negatifs": 12,
+      "precision": 0.6886,
+      "rappel": 0.9735,
+      "f1": 0.8066
+    },
+    {
+      "seuil": 6.0,
+      "vrais_positifs": 439,
+      "faux_positifs": 147,
+      "faux_negatifs": 13,
+      "precision": 0.7491,
+      "rappel": 0.9712,
+      "f1": 0.8459
+    },
+    {
+      "seuil": 7.0,
+      "vrais_positifs": 435,
+      "faux_positifs": 100,
+      "faux_negatifs": 17,
+      "precision": 0.8131,
+      "rappel": 0.9624,
+      "f1": 0.8815
+    },
+    {
+      "seuil": 8.0,
+      "vrais_positifs": 428,
+      "faux_positifs": 75,
+      "faux_negatifs": 24,
+      "precision": 0.8509,
+      "rappel": 0.9469,
+      "f1": 0.8963
+    }
+  ],
+  "z_classique": {
+    "seuil": 3,
+    "vrais_positifs": 334,
+    "faux_positifs": 39,
+    "faux_negatifs": 118,
+    "precision": 0.8954,
+    "rappel": 0.7389,
+    "f1": 0.8097
+  },
+  "fausses_alertes_par_element": {
+    "DK_PENTA3": 85,
+    "DK_PENTA1": 74,
+    "DK_ACCOUCH": 47,
+    "DK_CPN4": 85,
+    "DK_CPN1": 38,
+    "DK_CONSULT": 71
+  },
+  "violations_logiques": {
+    "vrais_positifs": 241,
+    "faux_positifs": 0,
+    "faux_negatifs": 0,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0,
+    "dont_collaterales_aberrantes": 122
+  },
+  "variations_brusques": {
+    "seuil": 1.8,
+    "variations_evaluees": 13574,
+    "ruptures_injectees": 115,
+    "ruptures_evaluables": 79,
+    "vs_ruptures_tolerance_1_mois": {
+      "alertes": 209,
+      "alertes_justes": 76,
+      "ruptures_retrouvees": 70,
+      "precision": 0.3636,
+      "rappel": 0.8861,
+      "f1": 0.5156
+    },
+    "vs_ruptures": {
+      "vrais_positifs": 39,
+      "faux_positifs": 170,
+      "faux_negatifs": 40,
+      "precision": 0.1866,
+      "rappel": 0.4937,
+      "f1": 0.2708
+    },
+    "alertes_expliquees_par_une_aberrante": 44
+  },
+  "classement_districts": {
+    "spearman_facteur_vs_1_moins_completude_rapports": 0.8601,
+    "spearman_facteur_vs_1_moins_ponctualite": 0.9301,
+    "spearman_facteur_vs_1_moins_completude_valeurs": 0.8531,
+    "districts": [
+      {
+        "district": "District sanitaire Dakar Centre",
+        "facteur_injecte": 1.274,
+        "completude_rapports": 0.7861,
+        "ponctualite": 0.7019,
+        "completude_valeurs": 0.9383
+      },
+      {
+        "district": "District sanitaire Diamniadio",
+        "facteur_injecte": 0.95,
+        "completude_rapports": 0.849,
+        "ponctualite": 0.7786,
+        "completude_valeurs": 0.9439
+      },
+      {
+        "district": "District sanitaire Dakar Nord",
+        "facteur_injecte": 0.939,
+        "completude_rapports": 0.8134,
+        "ponctualite": 0.7431,
+        "completude_valeurs": 0.931
+      },
+      {
+        "district": "District sanitaire Dakar Ouest",
+        "facteur_injecte": 1.359,
+        "completude_rapports": 0.7866,
+        "ponctualite": 0.6869,
+        "completude_valeurs": 0.9189
+      },
+      {
+        "district": "District sanitaire Dakar Sud",
+        "facteur_injecte": 1.197,
+        "completude_rapports": 0.8016,
+        "ponctualite": 0.7242,
+        "completude_valeurs": 0.9377
+      },
+      {
+        "district": "District sanitaire Guédiawaye",
+        "facteur_injecte": 0.594,
+        "completude_rapports": 0.9391,
+        "ponctualite": 0.8932,
+        "completude_valeurs": 0.9611
+      },
+      {
+        "district": "District sanitaire Keur Massar",
+        "facteur_injecte": 1.476,
+        "completude_rapports": 0.7801,
+        "ponctualite": 0.662,
+        "completude_valeurs": 0.9159
+      },
+      {
+        "district": "District sanitaire Mbao",
+        "facteur_injecte": 0.628,
+        "completude_rapports": 0.8719,
+        "ponctualite": 0.8225,
+        "completude_valeurs": 0.9598
+      },
+      {
+        "district": "District sanitaire Pikine",
+        "facteur_injecte": 1.286,
+        "completude_rapports": 0.8227,
+        "ponctualite": 0.7296,
+        "completude_valeurs": 0.9245
+      },
+      {
+        "district": "District sanitaire Rufisque",
+        "facteur_injecte": 0.871,
+        "completude_rapports": 0.9343,
+        "ponctualite": 0.8657,
+        "completude_valeurs": 0.945
+      },
+      {
+        "district": "District sanitaire Sangalkam",
+        "facteur_injecte": 1.427,
+        "completude_rapports": 0.7688,
+        "ponctualite": 0.6879,
+        "completude_valeurs": 0.9106
+      },
+      {
+        "district": "District sanitaire Yeumbeul",
+        "facteur_injecte": 1.261,
+        "completude_rapports": 0.8194,
+        "ponctualite": 0.7274,
+        "completude_valeurs": 0.9143
+      }
+    ]
+  }
+}

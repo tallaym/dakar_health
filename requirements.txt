@@ -1,0 +1,7 @@
+PyYAML
+numpy
+psycopg2-binary
+dbt-core>=1.12,<1.13
+dbt-postgres>=1.11,<1.12
+mashumaro>=3.17   # 1re version compatible avec Python 3.14 (sinon dbt plante au démarrage)
+pytest

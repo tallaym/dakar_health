@@ -1,0 +1,78 @@
+{
+  "scenario": "scenario_10",
+  "fenetre": [
+    "2024-01-01",
+    "2025-12-31"
+  ],
+  "seuil_z_modifie": 3.5,
+  "violations": {
+    "dhis2": 147,
+    "pipeline": 147,
+    "accord": {
+      "communes": 147,
+      "seulement_dhis2": 0,
+      "seulement_pipeline": 0,
+      "jaccard": 1.0,
+      "kappa_cohen": 1.0,
+      "cas_evalues": 6803
+    }
+  },
+  "valeurs_atypiques": {
+    "dhis2": 542,
+    "pipeline": 542,
+    "accord": {
+      "communes": 542,
+      "seulement_dhis2": 0,
+      "seulement_pipeline": 0,
+      "jaccard": 1.0,
+      "kappa_cohen": 1.0,
+      "cas_evalues": 21148
+    },
+    "accord_sans_historique_minimal": {
+      "communes": 542,
+      "seulement_dhis2": 0,
+      "seulement_pipeline": 0,
+      "jaccard": 1.0,
+      "kappa_cohen": 1.0,
+      "cas_evalues": 21148
+    }
+  },
+  "vs_verite": {
+    "violations": {
+      "dhis2": {
+        "detectees": 147,
+        "vrais_positifs": 147,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "precision": 1.0,
+        "rappel": 1.0
+      },
+      "pipeline": {
+        "detectees": 147,
+        "vrais_positifs": 147,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "precision": 1.0,
+        "rappel": 1.0
+      }
+    },
+    "valeurs_atypiques": {
+      "dhis2": {
+        "detectees": 542,
+        "vrais_positifs": 233,
+        "faux_positifs": 309,
+        "faux_negatifs": 2,
+        "precision": 0.4299,
+        "rappel": 0.9915
+      },
+      "pipeline": {
+        "detectees": 542,
+        "vrais_positifs": 233,
+        "faux_positifs": 309,
+        "faux_negatifs": 2,
+        "precision": 0.4299,
+        "rappel": 0.9915
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+# Région médicale de Dakar dans DHIS2 : hiérarchie, métadonnées et paramètres de simulation.
+# Effectifs de formations publiques : carte sanitaire 2026 (Tome 2, tableau 11).
+# L'URL et les identifiants DHIS2 sont dans les variables d'environnement (.env), pas ici.
+
+region: {code: DK, name: "Région médicale de Dakar", short_name: "RM Dakar"}
+opening_date: "2000-01-01"
+
+# niveau 1 région, niveau 2 district sanitaire, niveau 3 formation (CS = centre, PS = poste de santé)
+districts:
+  - {code: DK_DCENTRE,  name: "Dakar Centre", departement: Dakar,       cs: 6, ps: 9}
+  - {code: DK_DNORD,    name: "Dakar Nord",   departement: Dakar,       cs: 4, ps: 12}
+  - {code: DK_DOUEST,   name: "Dakar Ouest",  departement: Dakar,       cs: 4, ps: 7}
+  - {code: DK_DSUD,     name: "Dakar Sud",    departement: Dakar,       cs: 3, ps: 4}
+  - {code: DK_GUEDIA,   name: "Guédiawaye",   departement: Guédiawaye,  cs: 1, ps: 12}
+  - {code: DK_KMASSAR,  name: "Keur Massar",  departement: Keur Massar, cs: 1, ps: 11}
+  - {code: DK_YEUMBEUL, name: "Yeumbeul",     departement: Keur Massar, cs: 1, ps: 7}
+  - {code: DK_PIKINE,   name: "Pikine",       departement: Pikine,      cs: 1, ps: 16}
+  - {code: DK_MBAO,     name: "Mbao",         departement: Pikine,      cs: 1, ps: 17}
+  - {code: DK_DIAMNIA,  name: "Diamniadio",   departement: Rufisque,    cs: 2, ps: 14}
+  - {code: DK_RUFISQUE, name: "Rufisque",     departement: Rufisque,    cs: 1, ps: 14}
+  - {code: DK_SANGALK,  name: "Sangalkam",    departement: Rufisque,    cs: 1, ps: 16}
+
+# Éléments de données agrégés (sans désagrégation : catégorie par défaut)
+data_elements:
+  DK_CONSULT: "Consultations totales"
+  DK_PENTA1:  "Penta 1 doses administrées"
+  DK_PENTA3:  "Penta 3 doses administrées"
+  DK_CPN1:    "CPN 1re visite"
+  DK_CPN4:    "CPN 4e visite"
+  DK_ACCOUCH: "Accouchements assistés"
+
+# Jeux de données mensuels, assignés à toutes les formations
+datasets:
+  DK_DS_CONS: {name: "Dakar - Consultations", elements: [DK_CONSULT]}
+  DK_DS_VAC:  {name: "Dakar - Vaccination", elements: [DK_PENTA1, DK_PENTA3]}
+  DK_DS_SMI:  {name: "Dakar - Soins prénatals et accouchements", elements: [DK_CPN1, DK_CPN4, DK_ACCOUCH]}
+timely_days: 15   # rapport à temps s'il est complété au plus tard 15 jours après la fin du mois
+
+# Règles de validation natives (a <= b)
+validation_rules:
+  - {code: DK_VR_PENTA, left: DK_PENTA3, right: DK_PENTA1, name: "Dakar - Penta 3 <= Penta 1"}
+  - {code: DK_VR_CPN,   left: DK_CPN4,   right: DK_CPN1,   name: "Dakar - CPN 4 <= CPN 1"}
+
+simulation:
+  seed: 42
+  start_period: "2024-01"
+  n_months: 24
+  # niveau mensuel moyen d'un poste de santé ; un centre de santé = cs_multiplier fois plus
+  levels: {DK_CONSULT: 400, DK_PENTA1: 40, DK_CPN1: 35, DK_ACCOUCH: 25}
+  cs_multiplier: 3
+  conditional: {DK_PENTA3: {parent: DK_PENTA1, p: 0.92}, DK_CPN4: {parent: DK_CPN1, p: 0.65}}
+  # parts du taux d'anomalies (comme dans le mémoire)
+  share: {missing_report: 0.4, late_report: 0.4, missing_value: 0.3, outlier: 0.1, violation: 0.1, retention: 3, rupture: 0.5}
