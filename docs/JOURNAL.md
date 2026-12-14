@@ -152,3 +152,13 @@ une ligne dans `raw.load_runs`, l'extraction brute dans `data/extractions/<run_i
 - Le build passe ensuite (pip 50 s), mais le conteneur ne démarre pas :
   `Bind for 127.0.0.1:8081 failed: port is already allocated`. Le port 8081 est déjà pris sur le PC.
 - **Correction** : port de l'interface Airflow réglable par `AIRFLOW_PORT`, 8090 par défaut.
+- **Incident** : dans l'interface Airflow 3, le paramètre `verite_terrain` (chaîne vide par défaut)
+  était exigé au déclenchement. **Correction** : `Param(None, type=["null", "string"])`, et
+  `{{ params.verite_terrain or '' }}` dans les commandes. Champ vide = données réelles.
+- **Incident** : la tâche `extraction_et_controles` échoue : `DHIS2 injoignable à
+  http://host.docker.internal:8080 ([Errno 111] Connection refused)`. Le docker-compose de DHIS2
+  publie le port 8080 sur 127.0.0.1 seulement, donc pas joignable depuis un autre conteneur par l'hôte.
+- **Correction** : le conteneur Airflow rejoint le réseau Docker de DHIS2 (`dhis2-core_default`,
+  réglable par `DHIS2_NETWORK`) et appelle `http://web:8080` (réglable par `AIRFLOW_DHIS2_URL`).
+- Après correction, le conteneur Airflow joint DHIS2 (`http://web:8080`, code 200) et le DAG
+  `qualite_donnees_dakar` est relancé depuis l'interface (http://localhost:8090).

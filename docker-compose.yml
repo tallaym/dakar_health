@@ -27,7 +27,9 @@ services:
       AIRFLOW__CORE__DAGS_FOLDER: /opt/projet/airflow/dags
       AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
       AIRFLOW__CORE__DEFAULT_TIMEZONE: Africa/Dakar
-      DHIS2_URL: http://host.docker.internal:8080   # DHIS2 tourne sur la machine hôte
+      # DHIS2 (dossier ~/Bureau/dhis2-core) publie son port sur 127.0.0.1 seulement : on le joint
+      # par son réseau Docker, sous le nom de son service « web ».
+      DHIS2_URL: ${AIRFLOW_DHIS2_URL:-http://web:8080}
       DHIS2_USER: ${DHIS2_USER:-admin}
       DHIS2_PASSWORD: ${DHIS2_PASSWORD:-district}
       PGHOST: entrepot
@@ -36,12 +38,18 @@ services:
       PGPASSWORD: ${PGPASSWORD:-entrepot}
       PGDATABASE: ${PGDATABASE:-entrepot}
     extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [default, dhis2]
     ports: ["127.0.0.1:${AIRFLOW_PORT:-8090}:8080"]
     volumes:
       - .:/opt/projet
       - airflow-home:/opt/airflow
     depends_on:
       entrepot: {condition: service_healthy}
+
+networks:
+  dhis2:
+    external: true
+    name: ${DHIS2_NETWORK:-dhis2-core_default}   # réseau du docker-compose de DHIS2
 
 volumes:
   entrepot-data:

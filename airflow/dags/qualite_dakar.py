@@ -36,7 +36,7 @@ with DAG(
     catchup=False,
     max_active_runs=1,
     default_args={"retries": 2, "retry_delay": timedelta(minutes=5)},
-    params={"verite_terrain": Param("", type="string",
+    params={"verite_terrain": Param(None, type=["null", "string"],
                                     description="dossier du scénario simulé (ex. data/scenario_10), vide pour des données réelles")},
     tags=["dhis2", "qualite"],
 ) as dag:
@@ -50,12 +50,12 @@ with DAG(
     historisation = BashOperator(task_id="dbt_historisation", bash_command=f"{DBT_CMD} historique")
     evaluation = BashOperator(
         task_id="evaluation_verite_terrain",
-        bash_command=(f'if [ -z "{{{{ params.verite_terrain }}}}" ]; then echo "données réelles : pas d\'évaluation"; '
-                      f'else cd {PROJET} && {PY} scripts/evaluate.py --truth "{{{{ params.verite_terrain }}}}"; fi'),
+        bash_command=(f'if [ -z "{{{{ params.verite_terrain or \'\' }}}}" ]; then echo "données réelles : pas d\'évaluation"; '
+                      f'else cd {PROJET} && {PY} scripts/evaluate.py --truth "{{{{ params.verite_terrain or \'\' }}}}"; fi'),
     )
     comparaison = BashOperator(
         task_id="comparaison_dhis2_natif",
-        bash_command=(f'cd {PROJET} && if [ -z "{{{{ params.verite_terrain }}}}" ]; then {PY} scripts/compare_native.py; '
-                      f'else {PY} scripts/compare_native.py --truth "{{{{ params.verite_terrain }}}}"; fi'),
+        bash_command=(f'cd {PROJET} && if [ -z "{{{{ params.verite_terrain or \'\' }}}}" ]; then {PY} scripts/compare_native.py; '
+                      f'else {PY} scripts/compare_native.py --truth "{{{{ params.verite_terrain or \'\' }}}}"; fi'),
     )
     extraction >> staging >> indicateurs >> historisation >> [evaluation, comparaison]
