@@ -1,0 +1,35 @@
+# Intégration continue : à chaque push ou pull request, tests unitaires, recette sur le jeu de
+# référence calculé à la main et test de bout en bout contre un faux DHIS2 (aucune instance requise).
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      entrepot:
+        image: postgres:16
+        env:
+          POSTGRES_USER: entrepot
+          POSTGRES_PASSWORD: entrepot
+          POSTGRES_DB: entrepot
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U entrepot" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5433"
+      PGUSER: entrepot
+      PGPASSWORD: entrepot
+      PGDATABASE: entrepot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - run: dbt parse --project-dir dbt --profiles-dir dbt
+      - run: python -m pytest -v
