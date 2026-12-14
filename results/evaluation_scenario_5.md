@@ -1,6 +1,6 @@
 # Évaluation face à la vérité terrain : scenario_5 (taux 0.05)
 
-Exécution évaluée : `20261214T015639Z-ca06bb`
+Exécution évaluée : `20261214T022941Z-d1fff6`
 
 ## Indicateurs déterministes
 
@@ -33,7 +33,7 @@ Balayage du seuil (Z modifié) :
 | 7.0 | 0.7961 | 0.9918 | 0.8832 |
 | 8.0 | 0.8643 | 0.9918 | 0.9237 |
 
-Fausses alertes par élément : {'DK_PENTA3': 39, 'DK_ACCOUCH': 27, 'DK_PENTA1': 32, 'DK_CPN4': 36, 'DK_CONSULT': 26, 'DK_CPN1': 30}
+Fausses alertes par élément : {'DK_ACCOUCH': 27, 'DK_CONSULT': 26, 'DK_PENTA1': 32, 'DK_PENTA3': 39, 'DK_CPN1': 30, 'DK_CPN4': 36}
 
 ## Violations logiques
 

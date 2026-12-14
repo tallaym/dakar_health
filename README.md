@@ -89,7 +89,7 @@ python -m pytest           # 18 tests ; utilise une base séparée « entrepot_t
 ## 5. Orchestration (Airflow)
 ```bash
 echo "AIRFLOW_UID=$(id -u)" >> .env
-docker compose --profile airflow up -d --build      # http://localhost:8081
+docker compose --profile airflow up -d --build      # http://localhost:8090
 ```
 DAG `qualite_donnees_dakar` : le 16 de chaque mois et chaque lundi à 6 h (heure de Dakar).
 Tâches : extraction et contrôles, dbt staging, dbt indicateurs, historisation, puis évaluation et

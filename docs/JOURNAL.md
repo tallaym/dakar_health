@@ -114,3 +114,41 @@ une ligne dans `raw.load_runs`, l'extraction brute dans `data/extractions/<run_i
   6 tâches. Testé avec `airflow dags test` contre le faux DHIS2 : 6 tâches au vert (dbt 25 + 26 + 4).
   - **Incident** : le test d'historique était lancé dès l'étape staging (sélection indirecte de dbt).
     **Correction** : `--indirect-selection buildable`.
+
+## 2026-12-14 (vers 02:00) : protocole complet sur le vrai DHIS2 (scénarios 5, 10, 20 %)
+
+- Commande : `./run_scenarios.sh` (journal `logs/scenarios_20261214T015424Z.log`).
+- Pour chaque scénario : suppression puis renvoi des données Dakar dans DHIS2 (`--replace`,
+  importStrategy DELETE vérifié sur le vrai DHIS2), job complet, contrôle d'idempotence,
+  évaluation, comparaison native. dbt : 55/55 au vert dans les 3 scénarios. Idempotence OK.
+- Empreintes MD5 des indicateurs : scénario 5 ebac4dec…, 10 e3a2ce6f…, 20 ec8cdaa7….
+
+| Scénario | Écart déterministe | Z modifié 3,5 P/R/F1 | Z classique P/R/F1 | Violations P/R | Variations ±1 mois P/R/F1 | Spearman rapports / ponctualité / valeurs |
+|---|---|---|---|---|---|---|
+| 5 % | 0/864 | 0,391/1,0/0,562 | 0,765/0,959/0,851 | 1/1 | 0,449/1,0/0,62 | 0,76 / 0,84 / 0,92 |
+| 10 % | 0/864 | 0,430/0,992/0,600 | 0,822/0,885/0,853 | 1/1 | 0,487/0,912/0,635 | 0,50 / 0,60 / 0,95 |
+| 20 % | 0/864 | 0,526/0,982/0,685 | 0,895/0,739/0,810 | 1/1 | 0,364/0,886/0,516 | 0,86 / 0,93 / 0,85 |
+
+- Concordance avec les contrôles natifs DHIS2 (Jaccard / kappa) : 1,0 / 1,0 pour les violations et
+  les valeurs atypiques dans les 3 scénarios (73/312, 147/542, 241/844).
+- Lecture :
+  - Complétude et ponctualité sont exactes : le calcul est déterministe, l'écart est nul.
+  - Le pipeline retrouve exactement les contrôles natifs de DHIS2 : il est validé par la référence.
+  - Le Z modifié à 3,5 garde un rappel proche de 1 mais une précision faible. Une partie de ses
+    « faux positifs » sont les ruptures injectées, et le balayage montre qu'un seuil de 6 à 8 est meilleur.
+  - Le Z classique a le meilleur F1, mais son rappel baisse quand la contamination augmente
+    (0,74 à 20 %), car la moyenne et l'écart-type sont tirés par les anomalies. C'est l'argument du
+    mémoire en faveur des statistiques robustes.
+  - Les variations brusques sont bien rappelées (0,89 à 1,0) avec une précision moyenne (0,36 à 0,49).
+  - Le Spearman n'est pas monotone : à 10 %, la rétention prolongée tirée au hasard touche fort
+    quelques districts et brouille le classement.
+
+## 2026-12-14 (vers 02:50) : premier build de l'image Airflow
+
+- **Incident** : `docker compose --profile airflow up -d --build` échoue à l'étape pip :
+  `Permission denied: '/tmp/requirements.txt'`. Le fichier copié garde des droits restreints
+  sur le PC, et l'utilisateur `airflow` de l'image ne peut pas le lire.
+- **Correction** : `COPY --chown=airflow:0 --chmod=0644 requirements.txt /tmp/requirements.txt`.
+- Le build passe ensuite (pip 50 s), mais le conteneur ne démarre pas :
+  `Bind for 127.0.0.1:8081 failed: port is already allocated`. Le port 8081 est déjà pris sur le PC.
+- **Correction** : port de l'interface Airflow réglable par `AIRFLOW_PORT`, 8090 par défaut.

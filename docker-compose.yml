@@ -16,7 +16,7 @@ services:
       retries: 10
 
   # Orchestration (facultatif) : docker compose --profile airflow up -d --build
-  # Interface : http://localhost:8081 (8080 est pris par DHIS2), sans mot de passe en local.
+  # Interface : http://localhost:8090 (8080 est pris par DHIS2, 8081 souvent occupé ; AIRFLOW_PORT pour changer), sans mot de passe en local.
   airflow:
     profiles: ["airflow"]
     build: {context: ., dockerfile: airflow/Dockerfile}
@@ -36,7 +36,7 @@ services:
       PGPASSWORD: ${PGPASSWORD:-entrepot}
       PGDATABASE: ${PGDATABASE:-entrepot}
     extra_hosts: ["host.docker.internal:host-gateway"]
-    ports: ["127.0.0.1:8081:8080"]
+    ports: ["127.0.0.1:${AIRFLOW_PORT:-8090}:8080"]
     volumes:
       - .:/opt/projet
       - airflow-home:/opt/airflow

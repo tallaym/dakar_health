@@ -1,6 +1,6 @@
 {
   "scenario": "scenario_10",
-  "run_id": "20261214T020105Z-46c1af",
+  "run_id": "20261214T023549Z-855ce9",
   "taux_anomalies": 0.1,
   "anomalies_injectees": {
     "rupture_niveau": 65,
@@ -133,11 +133,11 @@
     "f1": 0.8525
   },
   "fausses_alertes_par_element": {
-    "DK_CPN4": 67,
-    "DK_CONSULT": 66,
-    "DK_ACCOUCH": 43,
     "DK_CPN1": 37,
     "DK_PENTA1": 43,
+    "DK_CONSULT": 66,
+    "DK_CPN4": 67,
+    "DK_ACCOUCH": 43,
     "DK_PENTA3": 53
   },
   "violations_logiques": {
